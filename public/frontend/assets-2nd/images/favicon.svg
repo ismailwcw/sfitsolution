@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512"><svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="512" height="512" rx="256" fill="black"></rect>
+<path d="M126 134.763H229.242V187.489C229.242 220.714 202.299 247.698 169.125 247.698H126V134.763Z" fill="white"></path>
+<path d="M126 264.302H169.125C202.299 264.302 229.242 291.286 229.242 324.511V377.237H126V264.302Z" fill="white"></path>
+<path d="M301.751 247.698C269.436 247.698 243.254 220.002 243.254 185.817V134.763H406.001L349.934 220.913C339.025 237.683 321.008 247.698 301.751 247.698Z" fill="white"></path>
+<path d="M406.001 377.237H243.254V326.183C243.254 292.014 269.436 264.302 301.751 264.302C321.008 264.302 339.025 274.317 349.934 291.087L406.001 377.237Z" fill="white"></path>
+</svg><style>@media (prefers-color-scheme: light) { :root { filter: none; } }
+@media (prefers-color-scheme: dark) { :root { filter: none; } }
+</style></svg>
