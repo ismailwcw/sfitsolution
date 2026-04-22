@@ -23,36 +23,26 @@ class PageSettingController extends Controller
     public function store(Request $request){
 
 
-        $logoName = null;
+        $logo_name = '';
+        $favicon_name ='';
 
-    if ($request->hasFile('favicon_file')) {
-        $file = $request->file('favicon_file');
+        if($request->hasFile('logo_file')){
+            $logo_name = time().'_'.$request->file('logo_file')->getClientOriginalName();
+            $request->file('logo_file')->move(public_path('uploads/logo'),$logo_name);
+        }
+        if($request->hasFile('favicon_file')){
+            $favicon_name = time().'_'.$request->file('favicon_file')->getClientOriginalName();
+            $request->file('favicon_file')->move(public_path('uploads/favicon'),$favicon_name);
+        }
 
-        // generate unique name
-        $faviconName = time() . '_' . $file->getClientOriginalName();
 
-        // store in public/storage/logos
-        $faviconPath = $file->storeAs('favicons', $faviconName, 'public');
-    }
-    
-
-    if ($request->hasFile('logo_file')) {
-        $file = $request->file('logo_file');
-
-        // generate unique name
-        $logoName = time() . '_' . $file->getClientOriginalName();
-
-        // store in public/storage/logos
-        $logoPath= $file->storeAs('logos', $logoName, 'public');
-    }
-    
         PageSetting::create([
            
         'title'         => $request->title,
         'email'         => $request->email,
         'phone_number'  => $request->phone_number,
-        'logo'          => $request->logo_file,
-        'favicon'       => $request->favicon_file,
+        'logo'          => $logo_name,
+        'favicon'       => $favicon_name,
         'facebook_link' => $request->facebook_link,
         'instagram_link'=> $request->instagram_link,
         'linkedin_link'      => $request->linkedin_link,
@@ -77,13 +67,25 @@ class PageSettingController extends Controller
         // dd($id);
         $pageSettings = PageSetting::findOrfail($id);
 
+        $logo_name = $pageSettings->logo;
+        $favicon_name = $pageSettings->favicon;
+
+        if($request->hasFile('logo_file')){
+            $logo_name = time().'_'.$request->file('logo_file')->getClientOriginalName();
+            $request->file('logo_file')->move(public_path('uploads/logo'),$logo_name);
+        }
+        if($request->hasFile('favicon_file')){
+            $favicon_name = time().'_'.$request->file('favicon_file')->getClientOriginalName();
+            $request->file('favicon_file')->move(public_path('uploads/favicon'),$favicon_name);
+        }
+
         $pageSettings->update([
            
         'title'         => $request->title,
         'email'         => $request->email,
         'phone_number'  => $request->phone_number,
-        'logo'          => $request->logo_file,
-        'favicon'       => $request->favicon_file,
+        'logo'          => $logo_name,
+        'favicon'       => $favicon_name,
         'facebook_link' => $request->facebook_link,
         'instagram_link'=> $request->instagram_link,
         'linkedin_link' => $request->linkedin_link,
@@ -101,6 +103,12 @@ class PageSettingController extends Controller
         return redirect()->route('pageSetting.list')->with(['massage' => 'Page Info Deleted Successfully!']);
 
 
+        }
+
+
+        public function show(){
+            $pageSettings = PageSetting::all();
+            return view('frontend.pages.home',compact('pageSettings'));
         }
 
 }

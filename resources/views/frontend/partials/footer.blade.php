@@ -15,8 +15,8 @@
                                                 ><span></span></span
                                             ><span class="cb-btn_cta-title"
                                                 ><span
-                                                    data-text="info@sfitsolution.net"
-                                                    >info@sfitsolution.net</span
+                                                    data-text="{{ $pageSettings->email ?? 'not found' }}"
+                                                    >{{ $pageSettings->email ?? 'not found' }}</span
                                                 ></span
                                             ></a
                                         >
@@ -41,8 +41,8 @@
                                                 ><span></span></span
                                             ><span class="cb-btn_cta-title"
                                                 ><span
-                                                    data-text="+1 301 549 9309"
-                                                    >+1 301 549 9309</span
+                                                    data-text="{{ $pageSettings->phone_number ?? 'not found' }}"
+                                                    >{{ $pageSettings->phone_number ?? 'not found' }}</span
                                                 ></span
                                             ></a
                                         >
@@ -119,7 +119,7 @@
                                 <div class="cb-footer-social">
                                     <a
                                         class="cb-btn cb-btn_round -inverse"
-                                        href="#"
+                                        href="{{ $pageSettings->instagram_link ?? '#' }}"
                                         title="Instagram"
                                         rel="noopener"
                                         target="_blank"
@@ -135,7 +135,7 @@
                                 <div class="cb-footer-social">
                                     <a
                                         class="cb-btn cb-btn_round -inverse"
-                                        href="#"
+                                        href="{{ $pageSettings->youtube_link ?? '#' }}"
                                         title="YouTube"
                                         rel="noopener"
                                         target="_blank"
@@ -149,7 +149,7 @@
                                 <div class="cb-footer-social">
                                     <a
                                         class="cb-btn cb-btn_round -inverse"
-                                        href="#"
+                                        href="{{ $pageSettings->github_link ?? '#' }}"
                                         title="GitHub"
                                         rel="noopener"
                                         target="_blank"
@@ -163,7 +163,7 @@
                                 <div class="cb-footer-social">
                                     <a
                                         class="cb-btn cb-btn_round -inverse"
-                                        href="#"
+                                        href="{{ $pageSettings->facebook_link ?? '#' }}"
                                         title="Facebook"
                                         rel="noopener"
                                         target="_blank"
@@ -179,7 +179,7 @@
                                 <div class="cb-footer-social">
                                     <a
                                         class="cb-btn cb-btn_round -inverse"
-                                        href="#"
+                                        href="{{ $pageSettings->dribbble_link ?? '#' }}"
                                         title="Dribbble"
                                         rel="noopener"
                                         target="_blank"
@@ -195,7 +195,7 @@
                                 <div class="cb-footer-social">
                                     <a
                                         class="cb-btn cb-btn_round -inverse"
-                                        href="#"
+                                        href="{{ $pageSettings->behance_link ?? '#' }}"
                                         title="Behance"
                                         rel="noopener"
                                         target="_blank"

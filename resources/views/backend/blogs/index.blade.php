@@ -4,10 +4,10 @@
     
     <div class="container-fluid" id="container-wrapper">
           <div class="d-sm-flex align-items-center justify-content-between mb-4">
-            <h1 class="h3 mb-0 text-gray-800">Blog list</h1>
+            <h1 class="h3 mb-0 text-gray-800">Blog Posts</h1>
             <ol class="breadcrumb">
-              <li class="breadcrumb-item"><a href="./">Home</a></li>
-              <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+              <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Blog Posts</li>
             </ol>
           </div>
 
@@ -17,55 +17,57 @@
         <!-- Simple Tables -->
               <div class="card">
                 <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
-                  <h6 class="m-0 font-weight-bold text-primary">Simple Tables</h6>
+                  <h6 class="m-3 font-weight-bold text-primary">All Blog Posts</h6>
+                  <a href="{{ route('blog.create') }}" class="btn btn-sm btn-primary">+ Create Blog</a>
                 </div>
                 <div class="table-responsive">
                   <table class="table align-items-center table-flush">
                     <thead class="thead-light">
                       <tr>
-                        <th>Order ID</th>
-                        <th>Customer</th>
-                        <th>Item</th>
+                        <th>Sl no</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Image</th>
+                        <th>Date</th>
                         <th>Status</th>
+                        <th>Author</th>
                         <th>Action</th>
                       </tr>
                     </thead>
                     <tbody>
+                      @forelse($pageSettings as $key => $blog)
                       <tr>
-                        <td><a href="#">RA0449</a></td>
-                        <td>Udin Wayang</td>
-                        <td>Nasi Padang</td>
-                        <td><span class="badge badge-success">Delivered</span></td>
-                        <td><a href="#" class="btn btn-sm btn-primary">Detail</a></td>
+                        <td>{{ $key + 1 }}</td>
+                        <td><strong>{{ $blog->title }}</strong></td>
+                        <td>{{ $blog->category_id ?? 'N/A' }}</td>
+                        <td>
+                          @if($blog->image)
+                            <img src="{{ asset('uploads/blogs/' . $blog->image) }}" width="50" height="35" style="object-fit: cover;">
+                          @else
+                            <span class="badge badge-secondary">No Image</span>
+                          @endif
+                        </td>
+                        <td>{{ $blog->publish_date ? date('M d, Y', strtotime($blog->publish_date)) : 'Not set' }}</td>
+                        <td>
+                          @if($blog->status === 'published')
+                            <span class="badge badge-success">Published</span>
+                          @elseif($blog->status === 'draft')
+                            <span class="badge badge-warning">Draft</span>
+                          @else
+                            <span class="badge badge-danger">{{ $blog->status }}</span>
+                          @endif
+                        </td>
+                        <td>{{ $blog->create_by ?? 'System' }}</td>
+                        <td>
+                          <a href="{{ route('blog.edit', $blog->id) }}" class="btn btn-sm btn-info">Edit</a>
+                          <a href="{{ route('blog.delete', $blog->id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Delete?')">Delete</a>
+                        </td>
                       </tr>
+                      @empty
                       <tr>
-                        <td><a href="#">RA5324</a></td>
-                        <td>Jaenab Bajigur</td>
-                        <td>Gundam 90' Edition</td>
-                        <td><span class="badge badge-warning">Shipping</span></td>
-                        <td><a href="#" class="btn btn-sm btn-primary">Detail</a></td>
+                        <td colspan="8" class="text-center py-4"><em>No blogs. <a href="{{ route('blog.create') }}">Create one</a></em></td>
                       </tr>
-                      <tr>
-                        <td><a href="#">RA8568</a></td>
-                        <td>Rivat Mahesa</td>
-                        <td>Oblong T-Shirt</td>
-                        <td><span class="badge badge-danger">Pending</span></td>
-                        <td><a href="#" class="btn btn-sm btn-primary">Detail</a></td>
-                      </tr>
-                      <tr>
-                        <td><a href="#">RA1453</a></td>
-                        <td>Indri Junanda</td>
-                        <td>Hat Rounded</td>
-                        <td><span class="badge badge-info">Processing</span></td>
-                        <td><a href="#" class="btn btn-sm btn-primary">Detail</a></td>
-                      </tr>
-                      <tr>
-                        <td><a href="#">RA1998</a></td>
-                        <td>Udin Cilok</td>
-                        <td>Baby Powder</td>
-                        <td><span class="badge badge-success">Delivered</span></td>
-                        <td><a href="#" class="btn btn-sm btn-primary">Detail</a></td>
-                      </tr>
+                      @endforelse
                     </tbody>
                   </table>
                 </div>

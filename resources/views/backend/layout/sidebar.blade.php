@@ -82,8 +82,8 @@
         <div id="collapseBlog" class="collapse" aria-labelledby="headingBlog" data-parent="#accordionSidebar">
           <div class="bg-white py-2 collapse-inner rounded">
             <h6 class="collapse-header">Manage Blogs</h6>
-            {{-- <a class="collapse-item" href="{{ route('create-blog') }}">Create Blog</a>
-            <a class="collapse-item" href="{{ route('blog-list') }}">Blog List</a> --}}
+            <a class="collapse-item" href="{{ route('blog.create') }}">Create Blog</a>
+            <a class="collapse-item" href="{{ route('blog.list') }}">Blog List</a>
           </div>
         </div>
       </li>

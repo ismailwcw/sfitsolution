@@ -32,6 +32,7 @@
                         <th>Email</th>
                         <th>Phone number</th>
                         <th>Logo</th>
+                        <th>Favicon</th>
                         <th>Fb Link</th>
                         <th>Instagram Link</th>
                         <th>Linkedin Link</th>
@@ -47,6 +48,7 @@
                         <th>Email</th>
                         <th>Phone number</th>
                         <th>Logo</th>
+                        <th>Favicon </th>
                         <th>Fb Link</th>
                         <th>Instagram Link</th>
                         <th>Linkedin Link</th>
@@ -63,21 +65,20 @@
                         <td>{{ $pageSetting->email}}</td>
                         <td>{{ $pageSetting->phone_number}}</td>
                         <td>
-                            @if($pageSetting->logo)
-                                <img src="{{ asset('storage/' . $pageSetting->logo) }}" width="80">
+                            @if($pageSetting->favicon)
+                                <img src="{{ asset('uploads/favicon/' . $pageSetting->favicon) }}" width="80">
                             @else
                                 No Image
                             @endif
                         </td>                        
                         <td>
                             @if($pageSetting->logo)
-                                <img src="{{ asset('storage/' . $pageSetting->favicon) }}" width="80">
+                                <img src="{{ asset('uploads/logo/' . $pageSetting->logo) }}" width="80">
                             @else
                                 No Image
                             @endif
                         </td>                        
-                        <td>{{ asset('storage/' . $pageSetting->logo) }}
-                          {{ $pageSetting->facebook_link}}</td>
+                        <td>{{ $pageSetting->facebook_link}}</td>
                         <td>{{ $pageSetting->instagram_link}}</td>
                         <td>{{ $pageSetting->linkedin_link}}</td>
                         <td>{{ $pageSetting->x_link}}</td>

@@ -1,6 +1,6 @@
 ﻿@extends('frontend.layouts.app')
 
-@section('title', '  | Digital Product Agency')
+@section('title', $pageSettings->title ?? 'Home')
 @section('show_intouch', true)
 @section('show_outro', true)
 

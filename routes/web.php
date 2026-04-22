@@ -1,38 +1,34 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\fontend\fronendContantController;
 use App\Http\Controllers\Member\MemberController;
 use App\Http\Controllers\PageSettingController;
+use App\Models\PageSetting;
 use App\Http\Controllers\serviceController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Service\ProjectController;
 use App\Http\Controllers\Service\ServiceController as ServiceServiceController;
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\backend\blogs\blogController;
+
 // frontend routing
 
-Route::get('/', function () {
-    return view('frontend.pages.home');
-})->name('home');
-Route::get('/about', function () {
-    return view('frontend.pages.about');
-})->name('about');
-Route::get('/blog', function () {
-    return view('frontend.pages.blog');
-})->name('blog');
-Route::get('/projects', function () {
-    return view('frontend.pages.projects');
-})->name('projects');
-Route::get('/services', function () {
-    return view('frontend.pages.services');
-})->name('services');
+
+route::get('/', [fronendContantController::class, 'home'])->name('home');
+route::get('/about', [fronendContantController::class, 'about'])->name('about');
+route::get('/blog', [fronendContantController::class, 'blog'])->name('blog');
+route::get('/projects', [fronendContantController::class, 'projects'])->name('projects');
+route::get('/services', [fronendContantController::class, 'services'])->name('services');
+route::get('/contacts', [fronendContantController::class, 'contacts'])->name('contacts');
+
+
+
 
 Route::get('/services-digital', function () {
     return view('frontend.pages.service-digital');
 })->name('service.digital');
-
-Route::get('/contacts', function () {
-    return view('frontend.pages.contacts');
-})->name('contacts');
 
 Route::get('/projects.puntopago', function () {
     return view('frontend.pages.project-puntopago');
@@ -84,6 +80,12 @@ Route::get('/admin/members-create', [MemberController::class,'create'])
 ->middleware(['auth', 'verified'])->name('member.create');
 Route::post('/admin/members-store', [MemberController::class,'store'])
 ->middleware(['auth', 'verified'])->name('member.store');
+Route::get('/admin/members-edit/{id}', [MemberController::class,'edit'])
+->middleware(['auth', 'verified'])->name('member.edit');
+Route::post('/admin/members-update/{id}', [MemberController::class,'update'])
+->middleware(['auth', 'verified'])->name('member.update');
+Route::get('/admin/members-delete/{id}', [MemberController::class,'delete'])
+->middleware(['auth', 'verified'])->name('member.delete');
 
 
 
@@ -94,16 +96,44 @@ Route::get('/admin/services-create', [ServiceServiceController::class,'create'])
 ->middleware(['auth', 'verified'])->name('service.create');
 Route::post('/admin/services-store', [ServiceServiceController::class,'store'])
 ->middleware(['auth', 'verified'])->name('service.store');
+Route::get('/admin/services-edit/{id}', [ServiceServiceController::class,'edit'])
+->middleware(['auth', 'verified'])->name('service.edit');
+Route::post('/admin/services-update/{id}', [ServiceServiceController::class,'update'])
+->middleware(['auth', 'verified'])->name('service.update');
+Route::get('/admin/services-delete/{id}', [ServiceServiceController::class,'delete'])
+->middleware(['auth', 'verified'])->name('service.delete');
 
 
 
 // Project section
-Route::get('/admin/projects', [ServiceServiceController::class,'index'])
+Route::get('/admin/projects', [ProjectController::class,'index'])
 ->middleware(['auth', 'verified'])->name('project.list');
-Route::get('/admin/projects-create', [ServiceServiceController::class,'create'])
+Route::get('/admin/projects-create', [ProjectController::class,'create'])
 ->middleware(['auth', 'verified'])->name('project.create');
-Route::post('/admin/projects-store', [ServiceServiceController::class,'store'])
+Route::post('/admin/projects-store', [ProjectController::class,'store'])
 ->middleware(['auth', 'verified'])->name('project.store');
+Route::get('/admin/projects-edit/{id}', [ProjectController::class,'edit'])
+->middleware(['auth', 'verified'])->name('project.edit');
+Route::post('/admin/projects-update/{id}', [ProjectController::class,'update'])
+->middleware(['auth', 'verified'])->name('project.update');
+Route::get('/admin/projects-delete/{id}', [ProjectController::class,'delete'])
+->middleware(['auth', 'verified'])->name('project.delete');
+
+
+//blog section
+Route::get('/admin/blogs', [blogController::class,'index'])
+->middleware(['auth', 'verified'])->name('blog.list');
+Route::get('/admin/blogs-create', [blogController::class,'create'])
+->middleware(['auth', 'verified'])->name('blog.create');
+Route::post('/admin/blogs-store', [blogController::class,'store'])
+->middleware(['auth', 'verified'])->name('blog.store');
+Route::get('/admin/blogs-edit/{id}', [blogController::class,'edit'])
+->middleware(['auth', 'verified'])->name('blog.edit');
+Route::post('/admin/blogs-update/{id}', [blogController::class,'update'])
+->middleware(['auth', 'verified'])->name('blog.update');
+Route::get('/admin/blogs-delete/{id}', [blogController::class,'delete'])
+->middleware(['auth', 'verified'])->name('blog.delete');
+
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -120,13 +150,8 @@ require __DIR__.'/auth.php';
 // backend routing
 
 // services
-
-route::get('/service-list', [serviceController::class, 'index'])->name('service.list');
-route::get('/create-student', [serviceController::class, 'create'])->name('service.create');
-route::post('/student-store', [serviceController::class, 'store'])->name('service.store');
-route::get('/student-edit/{id}', [serviceController::class, 'edit'])->name('service.edit');
-route::post('/student-update/{id}', [serviceController::class, 'update'])->name('service.update');
-route::get('/student-delete/{id}', [serviceController::class, 'delete'])->name('service.delete');
+// Legacy routes removed - use Service\ServiceController instead
+// These routes are deprecated
 
 
 

@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('instagram_link');
             $table->string('linkedin_link');
             $table->string('x_link');
+            
 
 
             $table->timestamps();
