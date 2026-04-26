@@ -1,13 +1,13 @@
 ﻿@extends('frontend.layouts.app')
 
-@section('title', 'Contact Us |  ')
+@section('title', ($pageSettings->contact_title ?? 'Contact Us') . ' | ')
 @section('show_intouch', true)
 
 @section('content')
 <section class="cb-contact">
             <div class="cb-contact-container">
                 <div class="cb-contact-header">
-                    <h1>Hey! Tell us all<br> the things</h1>
+                    <h1>{{ $pageSettings->contact_title ?? 'Hey! Tell us all<br> the things' }}</h1>
                 </div>
                 <form class="cb-contact-form" action="#" method="post"
                     enctype="multipart/form-data">

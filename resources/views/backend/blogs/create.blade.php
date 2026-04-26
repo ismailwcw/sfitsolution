@@ -47,8 +47,13 @@
             <input type="email" class="form-control" id="email" name="email" placeholder="Enter Email">
           </div>
           <div class="form-group col-6">
-            <label for="category_id">Category ID</label>
-            <input type="number" class="form-control" id="category_id" name="category_id" placeholder="Enter Category ID">
+            <label for="category_id">Category</label>
+            <select class="form-control" id="category_id" name="category_id">
+              <option value="">Select Category</option>
+              @foreach($categories as $category)
+                <option value="{{ $category->id }}">{{ $category->name }}</option>
+              @endforeach
+            </select>
           </div>
         </div>
 

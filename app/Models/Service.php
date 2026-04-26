@@ -8,6 +8,8 @@ class Service extends Model
 {
     protected $fillable = [
         'title',
+        'slug',
+        'category',
         'short_description',
         'long_description',
         'icon',

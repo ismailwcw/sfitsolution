@@ -104,6 +104,17 @@
                                 <div class="cb-navbar-nav">
                                     <a
                                         class="cb-navbar-nav-toggle"
+                                        href="{{ route('members') }}"
+                                        ><span class="cb-navbar-nav-title"
+                                            ><span data-text="Team"
+                                                >Team</span
+                                            ></span
+                                        ></a
+                                    >
+                                </div>
+                                <div class="cb-navbar-nav">
+                                    <a
+                                        class="cb-navbar-nav-toggle"
                                         href="{{ route('contacts') }}"
                                         ><span class="cb-navbar-nav-title"
                                             ><span data-text="Contacts"
@@ -162,6 +173,13 @@
                             <a class="cb-btn cb-btn_nav" href="{{ route('blog') }}"
                                 ><span class="cb-btn_nav-title"
                                     ><span data-text="Blog">Blog</span></span
+                                ></a
+                            >
+                        </div>
+                        <div class="cb-navbar-menu-nav">
+                            <a class="cb-btn cb-btn_nav" href="{{ route('members') }}"
+                                ><span class="cb-btn_nav-title"
+                                    ><span data-text="Team">Team</span></span
                                 ></a
                             >
                         </div>

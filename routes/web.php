@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\fontend\fronendContantController;
+use App\Http\Controllers\Frontend\BlogController;
 use App\Http\Controllers\Member\MemberController;
 use App\Http\Controllers\PageSettingController;
 use App\Models\PageSetting;
@@ -11,30 +12,37 @@ use App\Http\Controllers\Service\ProjectController;
 use App\Http\Controllers\Service\ServiceController as ServiceServiceController;
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\backend\blogs\blogController;
+use App\Http\Controllers\backend\blogs\blogController as BackendBlogController;
 
 // frontend routing
 
 
 route::get('/', [fronendContantController::class, 'home'])->name('home');
 route::get('/about', [fronendContantController::class, 'about'])->name('about');
-route::get('/blog', [fronendContantController::class, 'blog'])->name('blog');
+route::get('/blog', [BlogController::class, 'index'])->name('blog');
+route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 route::get('/projects', [fronendContantController::class, 'projects'])->name('projects');
+route::get('/projects/{slug}', [fronendContantController::class, 'projectDetail'])->name('projects.show');
 route::get('/services', [fronendContantController::class, 'services'])->name('services');
+route::get('/services/{slug}', [fronendContantController::class, 'serviceDetail'])->name('services.show');
 route::get('/contacts', [fronendContantController::class, 'contacts'])->name('contacts');
+route::get('/profile', [fronendContantController::class, 'profile'])->middleware(['auth'])->name('profile');
+route::get('/members', [fronendContantController::class, 'members'])->name('members');
+route::get('/member/{memberid}', [fronendContantController::class, 'memberDetail'])->name('member.detail');
+route::post('/member/cv-request', [fronendContantController::class, 'cvRequest'])->name('member.cv-request');
 
 
 
 
 Route::get('/services-digital', function () {
-    return view('frontend.pages.service-digital');
+    return view('frontend.pages.service.digital');
 })->name('service.digital');
 
 Route::get('/projects.puntopago', function () {
-    return view('frontend.pages.project-puntopago');
+    return redirect()->route('projects.show', 'puntopago');
 })->name('projects.puntopago');
 Route::get('/blog.how-make-ui-ux-website-development', function () {
-    return view('frontend.pages.blog-how-make-ui-ux-website-development');
+    return view('frontend.pages.blog.how-make-ui-ux-website-development');
 })->name('blog.how-make-ui-ux-website-development');
 
 
@@ -80,6 +88,10 @@ Route::get('/admin/members-create', [MemberController::class,'create'])
 ->middleware(['auth', 'verified'])->name('member.create');
 Route::post('/admin/members-store', [MemberController::class,'store'])
 ->middleware(['auth', 'verified'])->name('member.store');
+Route::get('/admin/members/{id}', [MemberController::class,'show'])
+->middleware(['auth', 'verified'])->name('member.show');
+Route::get('/admin/members/{id}/qr-download', [MemberController::class,'downloadQr'])
+->middleware(['auth', 'verified'])->name('member.qr.download');
 Route::get('/admin/members-edit/{id}', [MemberController::class,'edit'])
 ->middleware(['auth', 'verified'])->name('member.edit');
 Route::post('/admin/members-update/{id}', [MemberController::class,'update'])
@@ -121,17 +133,17 @@ Route::get('/admin/projects-delete/{id}', [ProjectController::class,'delete'])
 
 
 //blog section
-Route::get('/admin/blogs', [blogController::class,'index'])
+Route::get('/admin/blogs', [BackendBlogController::class,'index'])
 ->middleware(['auth', 'verified'])->name('blog.list');
-Route::get('/admin/blogs-create', [blogController::class,'create'])
+Route::get('/admin/blogs-create', [BackendBlogController::class,'create'])
 ->middleware(['auth', 'verified'])->name('blog.create');
-Route::post('/admin/blogs-store', [blogController::class,'store'])
+Route::post('/admin/blogs-store', [BackendBlogController::class,'store'])
 ->middleware(['auth', 'verified'])->name('blog.store');
-Route::get('/admin/blogs-edit/{id}', [blogController::class,'edit'])
+Route::get('/admin/blogs-edit/{id}', [BackendBlogController::class,'edit'])
 ->middleware(['auth', 'verified'])->name('blog.edit');
-Route::post('/admin/blogs-update/{id}', [blogController::class,'update'])
+Route::post('/admin/blogs-update/{id}', [BackendBlogController::class,'update'])
 ->middleware(['auth', 'verified'])->name('blog.update');
-Route::get('/admin/blogs-delete/{id}', [blogController::class,'delete'])
+Route::get('/admin/blogs-delete/{id}', [BackendBlogController::class,'delete'])
 ->middleware(['auth', 'verified'])->name('blog.delete');
 
 

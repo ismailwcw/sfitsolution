@@ -17,82 +17,101 @@
   <!-- Form Basic -->
   <div class="card mb-4">
     <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
-      <h6 class="m-0 font-weight-bold text-primary">Form Basic</h6>
+      <h6 class="m-0 font-weight-bold text-primary">Create Page Setting</h6>
     </div>
     <div class="card-body">
       <form method="post" enctype="multipart/form-data" action="{{ route('pageSetting.store') }}" autocomplete="off">
         @csrf
+        <h5 class="mb-4">Site Settings</h5>
         <div class="form-group">
-          <label for="exampleInputPassword1">Titile</label>
-          <input type="text" class="form-control" name="title" placeholder="Enter Title">
+          <label>Site Title</label>
+          <input type="text" class="form-control" name="title" placeholder="Enter Site Title">
         </div>
-        <div class="form-group row">
-          <div class="form-group col-6">
-
-            <label for="exampleInputNumber1">Phone number</label>
-            <input type="text" class="form-control" name="phone_number"
-              placeholder="Enter Phone number">
-            <small id="numberHelp" class="form-text text-muted">This number will use in every where in this website.</small>
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label>Phone number</label>
+            <input type="text" class="form-control" name="phone_number" placeholder="Enter Phone number">
           </div>
-          <div class="form-group col-6">
-
-            <label for="exampleInputEmail1">Email address</label>
-            <input type="email" class="form-control" name="email"
-              placeholder="Enter email">
-            <small id="emailHelp" class="form-text text-muted">We'll never share your
-              email with anyone else.</small>
+          <div class="form-group col-md-6">
+            <label>Email address</label>
+            <input type="email" class="form-control" name="email" placeholder="Enter email">
           </div>
-
         </div>
-        <div class="form-group row">
-          <div class="custom-file  col-6">
-            <input type="file" class="custom-file-input" id="logo_file" name="logo_file">
-            <label class="custom-file-label" for="logo_file" >Choose file</label>
-            <small id="numberHelp" class="form-text text-muted">Choose a Logo file in .png .jpg .jpeg .svg image files only.</small>
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label>Logo file</label>
+            <input type="file" class="form-control" name="logo_file">
           </div>
-          <div class="custom-file  col-6">
-            <input type="file" class="custom-file-input" id="favicon_file" name="favicon_file">
-            <label class="custom-file-label" for="favicon_file">Choose file</label>
-            <small id="numberHelp" class="form-text text-muted">Choose a favicon in .png or .svg image files only</small>
+          <div class="form-group col-md-6">
+            <label>Favicon file</label>
+            <input type="file" class="form-control" name="favicon_file">
           </div>
         </div>
 
-        
-        <div class="form-group row">
-          <div class="form-group col-6">
-
-            <label for="exampleInputNumber1">Phone Instagram link</label>
-            <input type="text" class="form-control" name="instagram_link"
-              placeholder="Enter Phone Instagram link">
-            <small id="numberHelp" class="form-text text-muted">This Instagram link will use in every where in this website.</small>
-          </div>
-          <div class="form-group col-6">
-
-            <label for="exampleInputNumber1">Phone Facebook link</label>
-            <input type="text" class="form-control" name="facebook_link"
-              placeholder="Enter Phone Facebook link">
-            <small id="numberHelp" class="form-text text-muted">This Facebook link will use in every where in this website.</small>
-          </div>
-          
-
+        <h5 class="mt-4 mb-3">About Page</h5>
+        <div class="form-group">
+          <label>About Title</label>
+          <input type="text" class="form-control" name="about_title" placeholder="Enter About Title">
         </div>
-        <div class="form-group row">
-          <div class="form-group col-6">
+        <div class="form-group">
+          <label>About Description</label>
+          <textarea class="form-control" name="about_description" rows="3" placeholder="Enter About Description"></textarea>
+        </div>
+        <div class="form-group">
+          <label>About Image</label>
+          <input type="file" class="form-control" name="about_image">
+        </div>
 
-            <label for="exampleInputNumber1">Phone Linkedin link</label>
-            <input type="text" class="form-control" name="linkedin_link"
-              placeholder="Enter Phone Linkedin link">
-            <small id="numberHelp" class="form-text text-muted">This Linkedin link will use in every where in this website.</small>
+        <h5 class="mt-4 mb-3">Contact Page</h5>
+        <div class="form-group">
+          <label>Contact Title</label>
+          <input type="text" class="form-control" name="contact_title" placeholder="Enter Contact Title">
+        </div>
+        <div class="form-group">
+          <label>Contact Description</label>
+          <textarea class="form-control" name="contact_description" rows="3" placeholder="Enter Contact Description"></textarea>
+        </div>
+
+        <h5 class="mt-4 mb-3">Services Page</h5>
+        <div class="form-group">
+          <label>Services Title</label>
+          <input type="text" class="form-control" name="services_title" placeholder="Enter Services Title">
+        </div>
+        <div class="form-group">
+          <label>Services Description</label>
+          <textarea class="form-control" name="services_description" rows="3" placeholder="Enter Services Description"></textarea>
+        </div>
+
+        <h5 class="mt-4 mb-3">Blog Page</h5>
+        <div class="form-group">
+          <label>Blog Title</label>
+          <input type="text" class="form-control" name="blog_title" placeholder="Enter Blog Title">
+        </div>
+        <div class="form-group">
+          <label>Blog Description</label>
+          <textarea class="form-control" name="blog_description" rows="3" placeholder="Enter Blog Description"></textarea>
+        </div>
+
+        <h5 class="mt-4 mb-3">Social Links</h5>
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label>Instagram URL</label>
+            <input type="text" class="form-control" name="instagram_link" placeholder="Enter Instagram URL">
           </div>
-          <div class="form-group col-6">
-
-            <label for="exampleInputNumber1">Phone X(twitter) link</label>
-            <input type="text" class="form-control" name="x_link"
-              placeholder="Enter X(twitter) link">
-            <small id="numberHelp" class="form-text text-muted">This X(twitter) link will use in every where in this website.</small>
+          <div class="form-group col-md-6">
+            <label>Facebook URL</label>
+            <input type="text" class="form-control" name="facebook_link" placeholder="Enter Facebook URL">
           </div>
-          
-
+        </div>
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label>LinkedIn URL</label>
+            <input type="text" class="form-control" name="linkedin_link" placeholder="Enter LinkedIn URL">
+          </div>
+          <div class="form-group col-md-6">
+            <label>X / Twitter URL</label>
+            <input type="text" class="form-control" name="x_link" placeholder="Enter X / Twitter URL">
+          </div>
         </div>
 
         <button type="submit" class="btn btn-primary">Submit</button>

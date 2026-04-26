@@ -4,10 +4,10 @@
     
     <div class="container-fluid" id="container-wrapper">
           <div class="d-sm-flex align-items-center justify-content-between mb-4">
-            <h1 class="h3 mb-0 text-gray-800">Project list</h1>
+            <h1 class="h3 mb-0 text-gray-800">Project List</h1>
             <ol class="breadcrumb">
-              <li class="breadcrumb-item"><a href="./">Home</a></li>
-              <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+              <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Projects</li>
             </ol>
           </div>
 
@@ -17,55 +17,55 @@
         <!-- Simple Tables -->
               <div class="card">
                 <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
-                  <h6 class="m-0 font-weight-bold text-primary">Simple Tables</h6>
+                  <h6 class="m-0 font-weight-bold text-primary">All Projects</h6>
+                  <a href="{{ route('project.create') }}" class="btn btn-sm btn-primary">+ Add Project</a>
                 </div>
                 <div class="table-responsive">
                   <table class="table align-items-center table-flush">
                     <thead class="thead-light">
                       <tr>
-                        <th>Order ID</th>
-                        <th>Customer</th>
-                        <th>Item</th>
+                        <th>Sl no</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Client</th>
+                        <th>Thumbnail</th>
                         <th>Status</th>
+                        <th>Order</th>
                         <th>Action</th>
                       </tr>
                     </thead>
                     <tbody>
+                      @forelse($projects as $key => $project)
                       <tr>
-                        <td><a href="#">RA0449</a></td>
-                        <td>Udin Wayang</td>
-                        <td>Nasi Padang</td>
-                        <td><span class="badge badge-success">Delivered</span></td>
-                        <td><a href="#" class="btn btn-sm btn-primary">Detail</a></td>
+                        <td>{{ $key + 1 }}</td>
+                        <td>{{ $project->title }}</td>
+                        <td>{{ $project->category ?? 'N/A' }}</td>
+                        <td>{{ $project->client_name ?? 'N/A' }}</td>
+                        <td>
+                          @if($project->thumbnail)
+                            <img src="{{ asset('uploads/projects/' . $project->thumbnail) }}" width="60" height="40" style="object-fit: cover;">
+                          @else
+                            <span class="badge badge-secondary">No Image</span>
+                          @endif
+                        </td>
+                        <td>
+                          @if($project->status === 'active')
+                            <span class="badge badge-success">Active</span>
+                          @else
+                            <span class="badge badge-danger">Inactive</span>
+                          @endif
+                        </td>
+                        <td>{{ $project->display_order ?? '-' }}</td>
+                        <td>
+                          <a href="{{ route('project.edit', $project->id) }}" class="btn btn-sm btn-info">Edit</a>
+                          <a href="{{ route('project.delete', $project->id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Delete project?')">Delete</a>
+                        </td>
                       </tr>
+                      @empty
                       <tr>
-                        <td><a href="#">RA5324</a></td>
-                        <td>Jaenab Bajigur</td>
-                        <td>Gundam 90' Edition</td>
-                        <td><span class="badge badge-warning">Shipping</span></td>
-                        <td><a href="#" class="btn btn-sm btn-primary">Detail</a></td>
+                        <td colspan="8" class="text-center py-4"><em>No projects yet. <a href="{{ route('project.create') }}">Create one</a></em></td>
                       </tr>
-                      <tr>
-                        <td><a href="#">RA8568</a></td>
-                        <td>Rivat Mahesa</td>
-                        <td>Oblong T-Shirt</td>
-                        <td><span class="badge badge-danger">Pending</span></td>
-                        <td><a href="#" class="btn btn-sm btn-primary">Detail</a></td>
-                      </tr>
-                      <tr>
-                        <td><a href="#">RA1453</a></td>
-                        <td>Indri Junanda</td>
-                        <td>Hat Rounded</td>
-                        <td><span class="badge badge-info">Processing</span></td>
-                        <td><a href="#" class="btn btn-sm btn-primary">Detail</a></td>
-                      </tr>
-                      <tr>
-                        <td><a href="#">RA1998</a></td>
-                        <td>Udin Cilok</td>
-                        <td>Baby Powder</td>
-                        <td><span class="badge badge-success">Delivered</span></td>
-                        <td><a href="#" class="btn btn-sm btn-primary">Detail</a></td>
-                      </tr>
+                      @endforelse
                     </tbody>
                   </table>
                 </div>

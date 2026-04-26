@@ -7,7 +7,7 @@
                                     <div class="cb-footer-location-action">
                                         <a
                                             class="cb-btn cb-btn_cta -sm -inverse"
-                                            href="mailto:info@sfitsolution.net"
+                                            href="mailto:{{ $pageSettings->email ?? 'info@sfitsolution.net' }}"
                                             ><span
                                                 class="cb-btn_cta-border"
                                             ></span
@@ -33,7 +33,7 @@
                                     <div class="cb-footer-location-action">
                                         <a
                                             class="cb-btn cb-btn_cta -sm -inverse"
-                                            href="tel:+13015499309"
+                                            href="tel:{{ preg_replace('/\D+/', '', $pageSettings->phone_number ?? '+13015499309') }}"
                                             ><span
                                                 class="cb-btn_cta-border"
                                             ></span

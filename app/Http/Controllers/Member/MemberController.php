@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Member;
 use App\Http\Controllers\Controller;
 use App\Models\Member;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Response;
 
 class MemberController extends Controller
 {
@@ -15,6 +17,29 @@ class MemberController extends Controller
 
     public function create(){
         return view("backend.member.create");
+    }
+
+    public function show($id){
+        $member = Member::findOrFail($id);
+        return view("backend.member.show", compact('member'));
+    }
+
+    public function downloadQr($id)
+    {
+        $member = Member::findOrFail($id);
+        $qrData = urlencode(route('member.detail', $member->memberid));
+        $qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=400x400&format=png&data={$qrData}";
+        $response = Http::get($qrUrl);
+
+        if (!$response->successful()) {
+            abort(500, 'Unable to generate QR code.');
+        }
+
+        $filename = 'member-profile-'. $member->memberid .'.png';
+        return Response::make($response->body(), 200, [
+            'Content-Type' => 'image/png',
+            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+        ]);
     }
 
     public function store(Request $request){

@@ -8,6 +8,9 @@ class Projects extends Model
 {
     protected $fillable = [
         'title',
+        'subtitle',
+        'slug',
+        'category',
         'short_description',
         'long_description',
         'thumbnail',

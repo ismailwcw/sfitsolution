@@ -17,34 +17,78 @@
         <!-- Form Basic -->
               <div class="card mb-4">
                 <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
-                  <h6 class="m-0 font-weight-bold text-primary">Form Basic</h6>
+                  <h6 class="m-0 font-weight-bold text-primary">Edit Service</h6>
                 </div>
                 <div class="card-body">
-                  <form>
+                  <form method="post" enctype="multipart/form-data" action="{{ route('service.update', $service->id) }}" autocomplete="off">
+                        @csrf
+                    @if ($errors->any())
+                        <div class="alert alert-danger">
+                            <ul class="mb-0">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
                     <div class="form-group">
-                      <label for="exampleInputEmail1">Email address</label>
-                      <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp"
-                        placeholder="Enter email">
-                      <small id="emailHelp" class="form-text text-muted">We'll never share your
-                        email with anyone else.</small>
+                      <label for="title">Service Title</label>
+                      <input type="text" class="form-control" id="title" name="title" value="{{ $service->title }}" placeholder="Enter service title" required>
                     </div>
+
                     <div class="form-group">
-                      <label for="exampleInputPassword1">Password</label>
-                      <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password">
+                      <label for="category">Category</label>
+                      <input type="text" class="form-control" id="category" name="category" value="{{ $service->category }}" placeholder="Enter service category">
                     </div>
+
                     <div class="form-group">
-                      <div class="custom-file">
-                        <input type="file" class="custom-file-input" id="customFile">
-                        <label class="custom-file-label" for="customFile">Choose file</label>
+                      <label for="short_description">Short Description</label>
+                      <textarea class="form-control" id="short_description" name="short_description" rows="3" placeholder="Enter a short description">{{ $service->short_description }}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="long_description">Long Description</label>
+                      <textarea class="form-control" id="long_description" name="long_description" rows="5" placeholder="Enter a long description">{{ $service->long_description }}</textarea>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group col-md-6">
+                        <label for="icon">Icon</label>
+                        <input type="text" class="form-control" id="icon" name="icon" value="{{ $service->icon }}" placeholder="Enter icon class or name">
+                      </div>
+                      <div class="form-group col-md-6">
+                        <label for="price">Price</label>
+                        <input type="text" class="form-control" id="price" name="price" value="{{ $service->price }}" placeholder="Enter price">
                       </div>
                     </div>
+
                     <div class="form-group">
-                      <div class="custom-control custom-checkbox">
-                        <input type="checkbox" class="custom-control-input" id="customControlAutosizing">
-                        <label class="custom-control-label" for="customControlAutosizing">Remember me</label>
+                      <label for="image">Service Image</label>
+                      <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                      @if($service->image)
+                        <small class="form-text text-muted">Current image: {{ $service->image }}</small>
+                      @endif
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group col-md-6">
+                        <label for="display_order">Display Order</label>
+                        <input type="number" class="form-control" id="display_order" name="display_order" value="{{ $service->display_order }}" placeholder="Enter display order">
+                      </div>
+                      <div class="form-group col-md-6">
+                        <label for="status">Status</label>
+                        <select class="form-control" id="status" name="status">
+                          <option value="active" {{ $service->status === 'active' ? 'selected' : '' }}>Active</option>
+                          <option value="inactive" {{ $service->status === 'inactive' ? 'selected' : '' }}>Inactive</option>
+                        </select>
                       </div>
                     </div>
-                    <button type="submit" class="btn btn-primary">Submit</button>
+
+                    <input type="hidden" name="updated_by" value="{{ auth()->user()->id ?? 1 }}">
+
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <a href="{{ route('service.list') }}" class="btn btn-secondary">Cancel</a>
                   </form>
                 </div>
               </div>

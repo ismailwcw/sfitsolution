@@ -17,7 +17,21 @@ class PageSetting extends Model
         'facebook_link',
         'instagram_link',
         'linkedin_link',
-        'x_link'];
+        'x_link',
+        'youtube_link',
+        'github_link',
+        'dribbble_link',
+        'behance_link',
+        'about_title',
+        'about_description',
+        'about_image',
+        'contact_title',
+        'contact_description',
+        'services_title',
+        'services_description',
+        'blog_title',
+        'blog_description'
+    ];
 }
 
 

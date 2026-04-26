@@ -35,11 +35,11 @@
                       </tr>
                     </thead>
                     <tbody>
-                      @forelse($pageSettings as $key => $blog)
+                      @forelse($blogs as $key => $blog)
                       <tr>
                         <td>{{ $key + 1 }}</td>
                         <td><strong>{{ $blog->title }}</strong></td>
-                        <td>{{ $blog->category_id ?? 'N/A' }}</td>
+                        <td>{{ $blog->category ? $blog->category->name : 'N/A' }}</td>
                         <td>
                           @if($blog->image)
                             <img src="{{ asset('uploads/blogs/' . $blog->image) }}" width="50" height="35" style="object-fit: cover;">
@@ -47,7 +47,7 @@
                             <span class="badge badge-secondary">No Image</span>
                           @endif
                         </td>
-                        <td>{{ $blog->publish_date ? date('M d, Y', strtotime($blog->publish_date)) : 'Not set' }}</td>
+                        <td>{{ $blog->formatted_publish_date ?? ($blog->publish_date ? date('M d, Y', strtotime($blog->publish_date)) : 'Not set') }}</td>
                         <td>
                           @if($blog->status === 'published')
                             <span class="badge badge-success">Published</span>
@@ -57,7 +57,7 @@
                             <span class="badge badge-danger">{{ $blog->status }}</span>
                           @endif
                         </td>
-                        <td>{{ $blog->create_by ?? 'System' }}</td>
+                        <td>{{ $blog->user ? $blog->user->name : ($blog->create_by ?? 'System') }}</td>
                         <td>
                           <a href="{{ route('blog.edit', $blog->id) }}" class="btn btn-sm btn-info">Edit</a>
                           <a href="{{ route('blog.delete', $blog->id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Delete?')">Delete</a>

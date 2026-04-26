@@ -22,9 +22,9 @@ class PageSettingController extends Controller
     }
     public function store(Request $request){
 
-
         $logo_name = '';
-        $favicon_name ='';
+        $favicon_name = '';
+        $about_image_name = '';
 
         if($request->hasFile('logo_file')){
             $logo_name = time().'_'.$request->file('logo_file')->getClientOriginalName();
@@ -34,23 +34,33 @@ class PageSettingController extends Controller
             $favicon_name = time().'_'.$request->file('favicon_file')->getClientOriginalName();
             $request->file('favicon_file')->move(public_path('uploads/favicon'),$favicon_name);
         }
-
+        if($request->hasFile('about_image')){
+            $about_image_name = time().'_'.$request->file('about_image')->getClientOriginalName();
+            $request->file('about_image')->move(public_path('uploads/page-settings'),$about_image_name);
+        }
 
         PageSetting::create([
-           
-        'title'         => $request->title,
-        'email'         => $request->email,
-        'phone_number'  => $request->phone_number,
-        'logo'          => $logo_name,
-        'favicon'       => $favicon_name,
-        'facebook_link' => $request->facebook_link,
-        'instagram_link'=> $request->instagram_link,
-        'linkedin_link'      => $request->linkedin_link,
-        'x_link'        => $request->x_link
+            'title'               => $request->title,
+            'email'               => $request->email,
+            'phone_number'        => $request->phone_number,
+            'logo'                => $logo_name,
+            'favicon'             => $favicon_name,
+            'facebook_link'       => $request->facebook_link,
+            'instagram_link'      => $request->instagram_link,
+            'linkedin_link'       => $request->linkedin_link,
+            'x_link'              => $request->x_link,
+            'about_title'         => $request->about_title,
+            'about_description'   => $request->about_description,
+            'about_image'         => $about_image_name,
+            'contact_title'       => $request->contact_title,
+            'contact_description' => $request->contact_description,
+            'services_title'      => $request->services_title,
+            'services_description'=> $request->services_description,
+            'blog_title'          => $request->blog_title,
+            'blog_description'    => $request->blog_description,
         ]);
 
-        return redirect()->route('pageSetting.list')->with(['massage' => 'Page Info Addded Successfully!']);
-    
+        return redirect()->route('pageSetting.list')->with(['massage' => 'Page Info Added Successfully!']);
     } 
 
 
@@ -69,6 +79,7 @@ class PageSettingController extends Controller
 
         $logo_name = $pageSettings->logo;
         $favicon_name = $pageSettings->favicon;
+        $about_image_name = $pageSettings->about_image;
 
         if($request->hasFile('logo_file')){
             $logo_name = time().'_'.$request->file('logo_file')->getClientOriginalName();
@@ -78,18 +89,30 @@ class PageSettingController extends Controller
             $favicon_name = time().'_'.$request->file('favicon_file')->getClientOriginalName();
             $request->file('favicon_file')->move(public_path('uploads/favicon'),$favicon_name);
         }
+        if($request->hasFile('about_image')){
+            $about_image_name = time().'_'.$request->file('about_image')->getClientOriginalName();
+            $request->file('about_image')->move(public_path('uploads/page-settings'),$about_image_name);
+        }
 
         $pageSettings->update([
-           
-        'title'         => $request->title,
-        'email'         => $request->email,
-        'phone_number'  => $request->phone_number,
-        'logo'          => $logo_name,
-        'favicon'       => $favicon_name,
-        'facebook_link' => $request->facebook_link,
-        'instagram_link'=> $request->instagram_link,
-        'linkedin_link' => $request->linkedin_link,
-        'x_link'        => $request->x_link
+            'title'               => $request->title,
+            'email'               => $request->email,
+            'phone_number'        => $request->phone_number,
+            'logo'                => $logo_name,
+            'favicon'             => $favicon_name,
+            'facebook_link'       => $request->facebook_link,
+            'instagram_link'      => $request->instagram_link,
+            'linkedin_link'       => $request->linkedin_link,
+            'x_link'              => $request->x_link,
+            'about_title'         => $request->about_title,
+            'about_description'   => $request->about_description,
+            'about_image'         => $about_image_name,
+            'contact_title'       => $request->contact_title,
+            'contact_description' => $request->contact_description,
+            'services_title'      => $request->services_title,
+            'services_description'=> $request->services_description,
+            'blog_title'          => $request->blog_title,
+            'blog_description'    => $request->blog_description,
         ]);
 
         return redirect()->route('pageSetting.list')->with(['massage' => 'Page Info Updated Successfully!']);

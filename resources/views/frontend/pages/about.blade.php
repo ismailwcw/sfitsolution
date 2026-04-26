@@ -1,6 +1,6 @@
 ﻿@extends('frontend.layouts.app')
 
-@section('title', 'Company |  ')
+@section('title', ($pageSettings->about_title ?? 'Company') . ' | ')
 @section('show_intouch', true)
 @section('show_outro', true)
 
@@ -9,8 +9,7 @@
                 <div class="cb-tophead-container -lg">
                     <div class="cb-tophead-title -lg">
                         <h1>
-                            Creativity<br class="-gxs" />
-                            meets technology
+                            {{ $pageSettings->about_title ?? 'Creativity<br class="-gxs" /> meets technology' }}
                         </h1>
                     </div>
                 </div>
@@ -21,7 +20,7 @@
                         <div class="cb-preview-media">
                             <picture
                                 ><img
-                                    src="{{ asset('frontend/assets/about/screenshot/1.jpg') }}"
+                                    src="{{ $pageSettings->about_image ? asset('uploads/' . $pageSettings->about_image) : asset('frontend/assets/about/screenshot/1.jpg') }}"
                                     alt=""
                             /></picture>
                         </div>
@@ -41,15 +40,7 @@
                                 <div class="cb-overview-info">
                                     <div class="cb-overview-text">
                                         <p>
-                                            From the moment our company was
-                                            founded, we have helped our clients
-                                            find exceptional solutions for their
-                                            businesses, creating memorable
-                                            brands and digital products. Our
-                                            expertise grows with each year, and
-                                            our accumulated experience empowers
-                                            us to develop products exactly as
-                                            they should be.
+                                            {{ $pageSettings->about_description ?? 'From the moment our company was founded, we have helped our clients find exceptional solutions for their businesses, creating memorable brands and digital products. Our expertise grows with each year, and our accumulated experience empowers us to develop products exactly as they should be.' }}
                                         </p>
                                     </div>
                                 </div>

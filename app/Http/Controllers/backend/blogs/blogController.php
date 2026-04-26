@@ -5,6 +5,8 @@ namespace App\Http\Controllers\backend\blogs;
 use App\Models\backend\blogs\Blogs;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use App\Models\Category;
 
 use function Pest\Laravel\call;
 
@@ -12,20 +14,18 @@ class blogController extends Controller
 {
     //
     public function index(){
-
-
-        
-        $pageSettings = Blogs::all();
-        return view('backend.blogs.index',compact('pageSettings'));
+        $blogs = Blogs::with(['category', 'user'])->get();
+        return view('backend.blogs.index',compact('blogs'));
     }
 
     public function create(){
-        return view("backend.blogs.create");
+        $categories = Category::all();
+        return view("backend.blogs.create", compact('categories'));
     }
     public function store(Request $request){
 
         $image_name = '';
-        $video_name ='';
+        $video_name = '';
 
         if($request->hasFile('image')){
             $image_name = time().'_'.$request->file('image')->getClientOriginalName();
@@ -37,16 +37,18 @@ class blogController extends Controller
         }
 
         Blogs::create([
-           
+
         'category_id'        => $request->category_id,
         'title'              => $request->title,
+        'slug'               => Str::slug($request->title),
         'email'              => $request->email,
         'short_description'  => $request->short_description,
         'long_description'   => $request->long_description,
         'image'              => $image_name,
         'video'              => $video_name,
         'publish_date'       => $request->publish_date,
-        'create_by'          => $request->create_by,
+        'create_by'          => auth()->id(),
+        'created_by_id'      => auth()->id(),
         'status'             => $request->status,
         ]);
 
@@ -56,10 +58,9 @@ class blogController extends Controller
 
 
     public function edit($id){
-
-        // dd($id);
         $pageSettings = Blogs::findOrfail($id);
-        return view('backend.blogs.edit',compact('pageSettings'));
+        $categories = Category::all();
+        return view('backend.blogs.edit',compact('pageSettings', 'categories'));
     }
 
 
@@ -81,16 +82,18 @@ class blogController extends Controller
         }
 
         $blog->update([
-           
+
         'category_id'       => $request->category_id,
         'title'             => $request->title,
+        'slug'              => Str::slug($request->title),
         'email'             => $request->email,
         'short_description' => $request->short_description,
         'long_description'  => $request->long_description,
         'image'             => $image_name,
         'video'             => $video_name,
         'publish_date'      => $request->publish_date,
-        'update_by'         => $request->create_by,
+        'update_by'         => auth()->id(),
+        'updated_by_id'     => auth()->id(),
         'status'            => $request->status
         ]);
 
@@ -98,17 +101,8 @@ class blogController extends Controller
 
         }
 
-            public function delete(Request $request, $id){
-
-        // dd($id);
-        $pageSettings = Blogs::findOrfail($id)->delete();
-        return redirect()->route('blogs.list')->with(['massage' => 'Page Info Deleted Successfully!']);
-
-
-        }
-
-
-        public function show(){
-            $pageSettings = Blogs::all();
-        }
+    public function delete(Request $request, $id){
+        Blogs::findOrFail($id)->delete();
+        return redirect()->route('blog.list')->with(['massage' => 'Blog Post Deleted Successfully!']);
+    }
 }

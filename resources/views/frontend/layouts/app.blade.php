@@ -8,8 +8,8 @@
         <meta name="theme-color" content="#ffffff" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"  />        
         <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('frontend/assets/apple-touch-icon.png') }}" />
-        <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('frontend/assets/favicon-32x32.png') }}" />
-        <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('frontend/assets/favicon-16x16.png') }}" />
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('uploads/logo/' . $pageSettings->logo) }}" />
+        <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('uploads/logo/' . $pageSettings->logo) }}" />
         <link rel="stylesheet" href="{{ asset('frontend/assets/site.css') }}" />
     </head>
     <body>
@@ -30,12 +30,12 @@
 
             @hasSection('show_outro')
                 {{-- Reusable layout partial: outro CTA block --}}
-                @endif
-                
                 @include('frontend.partials.outro')
-            {{-- Reusable layout partial: footer --}}
-            @include('frontend.partials.footer')
+            @endif
         </main>
+
+        {{-- Reusable layout partial: footer --}}
+        @include('frontend.partials.footer')
 
         <script src="{{ asset('frontend/assets/site.js') }}" async></script>
     </body>

@@ -57,6 +57,7 @@
                           @endif
                         </td>
                         <td>
+                          <a href="{{ route('member.show', $member->id) }}" class="btn btn-sm btn-primary">View</a>
                           <a href="{{ route('member.edit', $member->id) }}" class="btn btn-sm btn-info">Edit</a>
                           <a href="{{ route('member.delete', $member->id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Delete?')">Delete</a>
                         </td>
@@ -70,7 +71,7 @@
                   </table>
                 </div>
               </div>
-              
+
 
 
 {{-- ends here  here without fluid container --}}
